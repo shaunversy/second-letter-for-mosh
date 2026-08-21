@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Mosh💙</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #06152f;
+            color: white;
+            font-family: georgia, serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+    /* =========================
+      OPENING SCREEN
+    ========================= */
+    
+    #intro {
+        position: fixed;
+        inset: 0;
+        background:linear-gradient(135deg, #001b44, #004cff, #12002e);
+        
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+
+        color: white;
+        cursor:pointer;
+        z-index:9999;
+    }
+
+    .intro h1 {
+        font-size:45px;
+        text-shadow:
+           0 0 10px white,
+           0 0 25px #3399ff,
+           0 0 50px #006eff;
+
+        animation:titleGlow 2s infinite alternate;
+    }
+ 
+    #intro p{
+        font-size:20px;
+    }
+
+    #intro.opening{
+        animation:introExit 1.2s ease forwards;
+    }
+
+    .click-text{
+        margin-top:25px;
+        font-size:16px;
+        opacity:.8;
+        animation:pulse 1.5s infinite;
+    }
+    
+    .orb:nth-child(1){
+        left:10%;
+        bottom:-20px;
+        animation-delay:0s;
+    }
+    
+    .orb:nth-child(2){
+        left:25%;
+        bottom:-20px;
+        animation-delay:1s;
+    }
+
+    .orb:nth-child(3){
+        left:45%;
+        bottom:20px;
+        animation-delay:2s;
+    }
+   
+    .orb:nth-child(4){
+        left:65%;
+        bottom:-20px;
+        animation-delay:3s;
+    }
+
+    .orb:nth-child(5){
+        left:85%;
+        bottom:-20px;
+        animation-delay:4s;
+    }
+
+    /* ========================
+      RING EFFECT
+    ========================= */
+   
+    .ring {
+        position:absolute;
+        width:180px;
+        height:180px;
+        border:2px solid rgba(100, 190, 255, 0.6);
+        border-radius: 50%;
+
+        box-shadow:
+        0 0 20px #3399ff,
+        inset 0 0 20px #3399ff;
+
+        animation:ringPulse 2s infinite;
+    }
+
+    .ring:nth-of-type(2){
+        width:280px;
+        height:280px;
+        animation-delay:5s;
+    }
+
+    .ring:nth-of-type(3){
+        width:400px;
+        height:400px;
+        animation-delay:1s;
+    }
+
+    /* =========================
+      LETTER
+    ========================= */
+
+    #letter{
+        max-width:700px;
+        margin:auto;
+        padding: 80px 25px;
+        opacity: 1;
+        transform:none;
+    }
+
+    #letter.show{
+        animation:letterReveal 1.8 ease forwards;
+        pointer-events:auto;
+    }
+
+    #letter h2{
+        text-align:center;
+        font-size: 35px;
+
+        text-shadow:
+        0 0 10px #3399ff,
+        0 0 25px #006eff;
+    }
+
+    #letter p {
+        font-size:18px;
+        line-height: 1.8;
+        text-align:center;
+    }
+
+    
+    /* =========================
+      ANIMATIONS
+    ========================= */
+
+    @keyframes letterReveal{
+        0%{
+            opacity:0;
+            transform:translateY(50px)scale(0.95);
+        }
+
+        60%{
+            opacity: 1;
+            transform:translateY(-10px)
+        scale(1.02);
+        }
+
+        100%{
+            opacity: 1;
+            transform: translateY(0)scale(1);
+        }
+    }
+
+    @keyframes introAppear{
+        from{
+            opacity:0;
+            transform:scale(7);
+        }
+
+        to{
+            opacity:1;
+            transform:scale(1);
+        }
+    }
+
+    @keyframes titleGlow{
+        from{
+            text-shadow:
+            0 0 10px white,
+            0 0 20px #3399ff;
+        }
+
+        to{
+            text-shadow:
+            0 0 15px white,
+            0 0 35px #3399ff
+            0 0 70px #006eff
+        }
+    }
+
+    @keyframes pulse{
+        50%{
+            transform: scale(1.1);
+            opacity:1;
+        }
+    }
+
+    @keyframes subtitleAppear{
+        to{
+            opacituy:1;
+        }
+    }
+    
+    @keyframes floatOrb{
+        from{
+            transform:translateY(0) scale(.5);
+            opacity: 0;
+        }
+
+        20% {
+            opacity: 1;
+        }
+
+        to{
+            transform: translateY(-110vh) scale(1.5);
+            opacity:0;
+        }
+    }
+
+    @keyframes introfade{
+        from{
+            opacity:0;
+            transform:translateY(40px);
+        }
+
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    }
+
+    @keyframes intrpExit{
+        0%{
+            opacity:1;
+            transform:scale(1);
+            filter:brightness(2);
+        }
+
+        100%{
+            opacity:0;
+            transform:scale(1.08);
+            filter:brightness(4);
+        }
+    }
+
+    #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(circle, #1265b0, #06152f 70%, #010714);
+
+    cursor: pointer;
+    overflow: hidden;
+
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.introText {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+
+.introText h1 {
+    font-size: 45px;
+    margin: 0;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 25px #3399ff,
+        0 0 50px #006eff;
+
+    animation: glowTitle 1.5s infinite alternate;
+}
+
+.introText p {
+    font-family: Arial, sans-serif;
+    animation: blinkText 1.5s infinite;
+}
+
+.introGlow {
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background: #3399ff;
+    filter: blur(50px);
+
+    animation: bigGlow 2s infinite alternate;
+}
+
+.particle {
+    position: absolute;
+    color: white;
+    font-size: 25px;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 25px #3399ff;
+
+    animation: floatParticle 4s infinite;
+}
+
+.p1 { left: 15%; top: 70%; animation-delay: 0s; }
+.p2 { left: 30%; top: 20%; animation-delay: .8s; }
+.p3 { left: 70%; top: 25%; animation-delay: 1.5s; }
+.p4 { left: 85%; top: 65%; animation-delay: 2.2s; }
+.p5 { left: 50%; top: 80%; animation-delay: 3s; }
+
+@keyframes glowTitle {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes blinkText {
+    50% {
+        opacity: .3;
+    }
+}
+
+@keyframes bigGlow {
+    from {
+        transform: scale(.8);
+        opacity: .5;
+    }
+
+    to {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(30px) scale(.5);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-80px) scale(1.3);
+        opacity: 0;
+    }
+}
+
+#intro.opening {
+    opacity: 0;
+    transform: scale(1.3);
+    pointer-events: none;
+}
+
+/* =========================
+   4TH MONTHSARY CELEBRATION
+========================= */
+
+.celebration-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: #168cff;
+    filter: blur(90px);
+    opacity: 0.6;
+    animation: celebrationGlow 2s infinite alternate;
+}
+
+.celebration-text {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    animation: celebrationAppear 1.5s ease;
+}
+
+.celebration-text h1 {
+    margin: 15px 0;
+    font-size: 42px;
+    color: white;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 25px #3399ff,
+        0 0 50px #006eff,
+        0 0 80px #006eff;
+
+    animation: celebrationTitle 2s infinite alternate;
+}
+
+.celebration-text p {
+    font-size: 23px;
+    margin: 10px 0 25px;
+    text-shadow: 0 0 15px #3399ff;
+}
+
+.celebration-text span {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    opacity: .8;
+    animation: pulse 1.5s infinite;
+}
+
+.sparkles {
+    font-size: 28px;
+    color: white;
+    text-shadow:
+        0 0 10px white,
+        0 0 25px #3399ff;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+.heart {
+    position: absolute;
+    font-size: 25px;
+    opacity: 0;
+    animation: floatingHeart 4s infinite;
+}
+
+.h1 {
+    left: 15%;
+    bottom: 10%;
+    animation-delay: 0s;
+}
+
+.h2 {
+    left: 30%;
+    bottom: 20%;
+    animation-delay: .8s;
+}
+
+.h3 {
+    left: 70%;
+    bottom: 15%;
+    animation-delay: 1.5s;
+}
+
+.h4 {
+    left: 85%;
+    bottom: 25%;
+    animation-delay: 2.2s;
+}
+
+.h5 {
+    left: 50%;
+    bottom: 5%;
+    animation-delay: 3s;
+}
+
+@keyframes celebrationGlow {
+    from {
+        transform: scale(.8);
+        opacity: .4;
+    }
+
+    to {
+        transform: scale(1.4);
+        opacity: .8;
+    }
+}
+
+@keyframes celebrationTitle {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes celebrationAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes sparkle {
+    from {
+        transform: scale(.8);
+        opacity: .5;
+    }
+
+    to {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes floatingHeart {
+    0% {
+        transform: translateY(40px) scale(.5) rotate(-10deg);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(1.3) rotate(15deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   FINAL SURPRISE
+========================= */
+
+.final-surprise {
+    position: relative;
+    width: fit-content;
+    margin: 45px auto 20px;
+    padding: 16px 30px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 40px;
+    background: rgba(30,130,255,.15);
+    color: white;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow:
+        0 0 15px rgba(50,150,255,.5),
+        inset 0 0 15px rgba(255,255,255,.1);
+    transition: .4s ease;
+}
+
+.final-surprise span {
+    position: relative;
+    z-index: 2;
+    font-size: 17px;
+}
+
+.final-surprise:hover {
+    transform: scale(1.08);
+    box-shadow:
+        0 0 25px #3399ff,
+        0 0 60px rgba(0,110,255,.7);
+}
+
+.final-glow {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #3399ff;
+    border-radius: 50%;
+    filter: blur(35px);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    opacity: .5;
+    animation: finalGlow 2s infinite alternate;
+}
+
+
+/* SURPRISE SCREEN */
+
+#surprise {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at center,
+        #168cff 0%,
+        #06152f 45%,
+        #010714 100%);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.8);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease,
+        visibility .8s;
+    overflow: hidden;
+}
+
+#surprise.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.surprise-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: #168cff;
+    filter: blur(100px);
+    opacity: .6;
+    animation: surpriseGlow 2s infinite alternate;
+}
+
+.surprise-content {
+    position: relative;
+    z-index: 5;
+    max-width: 650px;
+    padding: 30px;
+    text-align: center;
+    animation: surpriseAppear 1.2s ease;
+}
+
+.big-heart {
+    font-size: 75px;
+    filter:
+        drop-shadow(0 0 10px white)
+        drop-shadow(0 0 30px #3399ff);
+    animation: heartBeat 1.2s infinite;
+}
+
+.surprise-content h1 {
+    font-size: 42px;
+    margin: 15px 0;
+
+    text-shadow:
+        0 0 10px white,
+        0 0 25px #3399ff,
+        0 0 50px #006eff,
+        0 0 80px #006eff;
+}
+
+.surprise-content h2 {
+    font-size: 28px;
+    text-shadow:
+        0 0 10px #3399ff,
+        0 0 25px #006eff;
+}
+
+.surprise-content p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.surprise-sparkles {
+    font-size: 25px;
+    letter-spacing: 8px;
+    text-shadow:
+        0 0 10px white,
+        0 0 25px #3399ff;
+    animation: sparkle 1s infinite alternate;
+}
+
+
+/* FLOATING EFFECTS */
+
+.celebrate {
+    position: absolute;
+    bottom: -50px;
+    font-size: 30px;
+    opacity: 0;
+    animation: celebrateFloat 5s infinite;
+}
+
+.c1 { left: 8%; animation-delay: .2s; }
+.c2 { left: 20%; animation-delay: 1.1s; }
+.c3 { left: 32%; animation-delay: 2s; }
+.c4 { left: 48%; animation-delay: .7s; }
+.c5 { left: 62%; animation-delay: 1.8s; }
+.c6 { left: 75%; animation-delay: 2.7s; }
+.c7 { left: 88%; animation-delay: 1.4s; }
+.c8 { left: 55%; animation-delay: 3.2s; }
+
+
+@keyframes finalGlow {
+    from {
+        transform: translate(-50%, -50%) scale(.7);
+        opacity: .3;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: .8;
+    }
+}
+
+@keyframes surpriseGlow {
+    from {
+        transform: scale(.7);
+        opacity: .4;
+    }
+
+    to {
+        transform: scale(1.5);
+        opacity: .8;
+    }
+}
+
+@keyframes surpriseAppear {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+@keyframes celebrateFloat {
+    0% {
+        transform: translateY(0) scale(.4) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(1.4) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+     <!-- OPENING EFFECT -->
+    <div id="intro" onclick="openLetter()">
+
+    <div class="celebration-glow"></div>
+
+    <div class="celebration-text">
+        <div class="sparkles">✦ ✧ ✦</div>
+
+        <h1>Happy 4th Monthsary! 💙</h1>
+
+        <p>For My Mosh 💙</p>
+
+        <span>Click anywhere to open ♡</span>
+    </div>
+
+    <div class="heart h1">💙</div>
+    <div class="heart h2">💙</div>
+    <div class="heart h3">💙</div>
+    <div class="heart h4">💙</div>
+    <div class="heart h5">💙</div>
+
+</div>
+
+</div>
+
+<!-- YOUR SECOND LETTER-->
+ <div id="letter">
+
+    <h2>My Love 💕</h2>
+     
+    <p>
+I hope you never forget how genuinely beautiful you are—not merely in the way you look, but in the way your presence makes the world around you feel a little warmer. Please never allow the opinions of others to become louder than the voice within you. People will always have something to say, but they will never fully understand your journey, your heart, or everything you have overcome. Keep growing, keep becoming the person you are meant to be, and never apologize for the person you are becoming. Most importantly, please take care of yourself and never forget to appreciate yourself, even on the days when you struggle to see your own worth. You deserve kindness from yourself, too.
+</p>
+
+    <p>
+I am genuinely excited for the day we can finally meet, share a warm hug, and create memories together instead of through a screen. Until then, please remember how deeply you are cherished. I hope you always protect your peace, take care of yourself, and remember that your worth is never determined by someone else's opinion. You are beautiful, precious, and deserving of love exactly as you are. I cannot wait for the day I can finally see you, hold you close, and share that long-awaited moment together. Until then, never stop appreciating yourself. Keep growing, keep shining, and keep becoming everything you dream of becoming. I love you more deeply than words could ever completely express. 💙
+    </p>
+
+    <p>
+There are so many reasons why you have become someone deeply meaningful to me, and sometimes I wonder if words will ever be enough to explain them. I love you not because you are perfect, but because of the person you are—the way you think, the way you express yourself, the little things you do without realizing how much they can mean, and even the imperfections that make you human. In a world where people can come and go so easily, you became someone I genuinely wanted to understand, appreciate, and keep knowing more deeply. Even with the distance between us, I have come to recognize parts of you that cannot simply be seen through a screen. I have seen your softness, your struggles, your strengths, your uncertainties, and the different sides of you that you allow me to know. And somehow, through all of those things, my feelings became something sincere and difficult to describe. You are not simply someone I happen to care about; you are someone whose presence has become genuinely important to me.
+</p>
+
+<p>
+There are also moments when I become strict with you, when I tell you what I think you should change, or when we argue because I become frustrated with something you have done. I know that sometimes my way of expressing concern may not be perfect, and I know that being corrected can never feel pleasant. But I hope you eventually understand that those moments do not come from hatred or a desire to control who you are. They come from caring about you and wanting you to recognize your own worth, your responsibilities, and the kind of person you are capable of becoming. I do not want to simply tell you what to do; I want you to understand why certain things matter. If there are lessons I can share, I want them to help you grow rather than make you feel small. I hope that someday, even when you remember the moments when I scolded you, you will also understand that behind those words was someone who genuinely wanted the best for you.
+</p>
+
+<p>
+If there is anything I want you to learn from me, it is not to become a version of yourself that I created. I want you to become more confident in making your own decisions, more aware of your worth, more willing to protect your peace, and more capable of recognizing when something is good or harmful for you. I want you to learn that making mistakes does not make you a failure, and being corrected does not mean that you are incapable of becoming better. Growth is not about becoming perfect; it is about becoming more aware, more responsible, and more understanding with every experience. If my words, even the difficult ones, can help you become a stronger and wiser person someday, then I would be grateful. I want the things you learn from me to remain useful even when I am not there to remind you.
+</p>
+
+<p>
+And perhaps the most difficult thing to explain is how different this feeling is from simply having affection for someone. There are people we admire, people we become attached to, and people who temporarily become important parts of our lives. But there are also people whom we genuinely allow into the deepest parts of our hearts, people whose happiness begins to matter to us in a way that feels different from everything before. You became that kind of person to me. You are the girl I came to love sincerely, not because I expected perfection from you, but because I learned to appreciate you as a whole person. I have seen the beautiful parts and the difficult parts, and somehow, neither made me care about you less. If anything, knowing you more deeply made me understand why my feelings became so genuine.
+</p>
+
+<p>
+Even when we disagree, even when I become annoyed, even when distance makes certain things harder to understand, my appreciation for you does not simply disappear. An argument is a moment; it is not the entirety of what two people mean to each other. I may become upset with you, but that does not erase every reason I care. I may tell you when I think you are wrong, but that does not mean I want to change the person you are. Sometimes, loving someone also means being honest enough to tell them difficult truths, while still remembering to respect who they are. I hope we both continue learning how to communicate better, apologize when necessary, listen without immediately becoming defensive, and understand that disagreement does not have to become a reason to forget all the good between us.
+</p>
+
+<p>
+I also hope that, despite the distance between us, you never doubt that you have made a meaningful difference in my life. You became someone who taught me that love can exist through patience, effort, understanding, and countless small moments shared from far away. You are the girl who made me want to express feelings that I might have kept hidden before. You made me want to understand another person beyond appearances and beyond the easy moments. Whatever changes have happened within me since knowing you, I will always recognize that meeting you became part of that journey. And if there is one thing I hope you always remember, it is that my love for you was never based on the idea that you had to be flawless. I loved you as a person—with your strengths, your weaknesses, your dreams, your mistakes, and everything that makes you uniquely you.
+</p>
+
+    <p>
+        With all my Love,<br>
+        Your TanTan
+    </p>
+
+<div class="final-surprise" onclick="showSurprise()">
+    <div class="final-glow"></div>
+    <span>One More Thing... 💙</span>
+</div>
+
+<div id="surprise">
+    <div class="surprise-glow"></div>
+
+    <div class="surprise-content">
+        <div class="big-heart">💙</div>
+
+        <div class="surprise-sparkles">✦ ✧ ✦ ✧ ✦</div>
+
+        <h1>Happy 4th Monthsary!</h1>
+
+        <h2>My Mosh 💙</h2>
+
+        <p>
+I may not always know the perfect words to say, and sometimes I may express my concern through frustration 
+or scolding, but I hope you eventually understand the heart behind those moments. I want to see you grow, 
+become stronger, believe in yourself, and recognize the beautiful person you are. If there are things you 
+learn from me, I hope they help you become someone you can be proud of—not someone you think you have to 
+become for me, but someone who learns to love and appreciate herself more.
+</p>
+
+<p>
+Out of all the people I could have met, you became the girl who reached a part of my heart that no one else 
+could reach in quite the same way. You became someone I genuinely loved, someone whose happiness matters to me, 
+and someone I will always be grateful for knowing. I do not love you because everything between us is perfect. 
+I love you because even when things are difficult, I still see the person behind everything—the person I came 
+to know, appreciate, understand, and love.
+</p>
+
+<p>
+Happy 4th Monthsary, Misis Ko. 💙
+Thank you for becoming one of the most meaningful parts of my life.
+No matter how far apart we are, I hope you always remember this:
+you are deeply loved, genuinely appreciated, and never as alone as you may sometimes feel.
+</p>
+
+        <div class="surprise-sparkles">✦ ✧ ✦ ✧ ✦</div>
+    </div>
+
+    <span class="celebrate c1">💙</span>
+    <span class="celebrate c2">💙</span>
+    <span class="celebrate c3">✦</span>
+    <span class="celebrate c4">💙</span>
+    <span class="celebrate c5">✦</span>
+    <span class="celebrate c6">💙</span>
+    <span class="celebrate c7">✦</span>
+    <span class="celebrate c8">💙</span>
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("intro").classList.add("opening");
+
+    setTimeout(function() {
+        document.getElementById("intro").style.display = "none";
+    }, 1200);
+}
+
+function showSurprise() {
+    document.getElementById("surprise").classList.add("show");
+}
+
+</script>
+
+</body>
+</html>
